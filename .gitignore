@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.env
+*.secret
+*.key
+*.pem
+deploy/docker/homeassistant/
+deploy/docker/mosquitto/data/
+deploy/docker/mosquitto/log/
+deploy/docker/mosquitto/config/passwd
+my-mapping.json
+rishun_decouple_automations.yaml
+.DS_Store

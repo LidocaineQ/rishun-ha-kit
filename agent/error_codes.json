@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "codes": {
+    "OK": {
+      "retryable": false,
+      "requires_user_action": false,
+      "agent_guidance": "Step succeeded; follow `next_action`."
+    },
+    "CORE_OK_HA_NOT_VERIFIED": {
+      "retryable": true,
+      "requires_user_action": true,
+      "agent_guidance": "L1-L3 passed, L4-L5 skipped due to missing HA token. Report partial status honestly and guide user to verify MQTT entities in HA UI."
+    },
+    "HA_STATE_PARTIAL": {
+      "retryable": true,
+      "requires_user_action": true,
+      "agent_guidance": "L1-L3 passed, but some Home Assistant entities are missing or currently unknown/unavailable (L4/L5 warn). Inspect `data.layers.L4_ha_entities` and `L5_ha_state_sync` before declaring completion."
+    },
+    "AMBIGUOUS_GATEWAY": {
+      "retryable": false,
+      "requires_user_action": true,
+      "agent_guidance": "STOP immediately. Display candidate list (`gateway_id` and `room_count`) and ask user to re-run with `--gateway-id <gw_xxxxxxxx>` (safe under default redaction), or run locally with `--no-redact` and pick exact `--host <IP>`."
+    },
+    "GATEWAY_NOT_FOUND": {
+      "retryable": true,
+      "requires_user_action": true,
+      "agent_guidance": "Ask user to verify host is connected to the developer/smart-home LAN (often 192.168.0.x) and retry with explicit --subnet, --host, or --gateway-id."
+    },
+    "DISCOVER_EXCEPTION": {
+      "retryable": true,
+      "requires_user_action": true,
+      "agent_guidance": "Unexpected runtime error during discovery; inspect `data.detail`, resolve OS/network permission issue, and retry."
+    },
+    "NO_LOCAL_SUBNET": {
+      "retryable": false,
+      "requires_user_action": true,
+      "agent_guidance": "Ask user for their home LAN /24 CIDR or gateway IP."
+    },
+    "INVALID_SUBNET": {
+      "retryable": false,
+      "requires_user_action": true,
+      "agent_guidance": "Only private IPv4 /24 subnets are permitted for discovery."
+    },
+    "INVALID_ARGUMENTS": {
+      "retryable": false,
+      "requires_user_action": false,
+      "agent_guidance": "Fix CLI flags according to error detail and retry once."
+    },
+    "MISSING_GATEWAY_HOST": {
+      "retryable": false,
+      "requires_user_action": true,
+      "agent_guidance": "Run discover first or pass --gateway-host <IP>."
+    },
+    "VERIFY_FAILED": {
+      "retryable": true,
+      "requires_user_action": true,
+      "agent_guidance": "Inspect `data.layers` to locate the first failing layer (L1 -> L2 -> L3 -> L4 -> L5) and remediate before retrying."
+    },
+    "UNSUPPORTED_PYTHON": {
+      "retryable": false,
+      "requires_user_action": true,
+      "agent_guidance": "Upgrade to Python 3.9+ or switch to Route A (Docker)."
+    }
+  }
+}

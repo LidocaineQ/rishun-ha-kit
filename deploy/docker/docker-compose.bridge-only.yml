@@ -1,0 +1,18 @@
+# 路线 A2 · 仅部署 Rishun Bridge（接入 NAS / 服务器上已有的 Home Assistant 与 MQTT）
+# 适用：你已经在跑 Home Assistant 与 Mosquitto，只需新增日顺桥接容器。
+#
+# 使用方法：
+#   cp .env.example .env   # 填入你现有 MQTT_HOST / MQTT_USER / MQTT_PASSWORD 与 GATEWAY_HOST
+#   docker compose -f docker-compose.bridge-only.yml up -d --build
+
+services:
+  rishun-ha-bridge:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: rishun-ha-bridge:local
+    container_name: rishun-ha-bridge
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - ./.env

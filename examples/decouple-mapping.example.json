@@ -1,0 +1,33 @@
+{
+  "topic_prefix": "rishun2ha",
+  "gateway_id": "gw_example",
+  "mappings": [
+    {
+      "id": "living_main",
+      "name": "客厅主灯",
+      "rishun_did": "0301010A",
+      "rishun_cid": "05",
+      "rishun_entity_id": "light.rishun_gw_example_0301010a_05",
+      "target_light_entity_id": "light.xiaomi_living_ceiling_example"
+    },
+    {
+      "id": "dining_main",
+      "name": "餐厅主灯",
+      "rishun_did": "0301010A",
+      "rishun_cid": "06",
+      "rishun_entity_id": "light.rishun_gw_example_0301010a_06",
+      "target_light_entity_id": "light.xiaomi_dining_fan_light_example"
+    }
+  ],
+  "away_soft_off": {
+    "enabled": true,
+    "trigger_entities": [
+      "scene.rishun_gw_example_scene_2"
+    ],
+    "trigger_mqtt_topics": [],
+    "target_light_entity_ids": [
+      "light.xiaomi_living_ceiling_example",
+      "light.xiaomi_dining_fan_light_example"
+    ]
+  }
+}

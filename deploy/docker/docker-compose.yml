@@ -1,0 +1,44 @@
+# 路线 A1 · 全新部署（Home Assistant + Mosquitto MQTT + Rishun Bridge 三合一）
+# 适用：NAS（群晖 / 威联通 / 飞牛 fnOS / 极空间 / 绿联）或 Linux 宿主机上尚未部署 HA。
+#
+# ⚠️ 重要说明：
+# 1. 本模板使用 `network_mode: host` 以支持局域网自动发现与米家/美的本地直连。
+#    在 host 网络模式下，三者通过 `127.0.0.1` 互联（切勿填写容器名 `mosquitto`！）。
+# 2. 启动前请先复制 `.env.example` 为 `.env`，并按文档创建 Mosquitto 账号密码文件
+#    `./mosquitto/config/passwd`（严禁裸奔匿名 MQTT）。
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: mosquitto
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/config/passwd:/mosquitto/config/passwd:ro
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./homeassistant/config:/config
+      - /etc/localtime:/etc/localtime:ro
+
+  rishun-ha-bridge:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: rishun-ha-bridge:local
+    container_name: rishun-ha-bridge
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - ./.env
+    depends_on:
+      - mosquitto

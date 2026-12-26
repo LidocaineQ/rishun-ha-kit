@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RishunBridgeAgentEnvelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "operation",
+    "status",
+    "code",
+    "retryable",
+    "requires_user_action",
+    "next_action",
+    "data",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "operation": { "type": "string", "enum": ["doctor", "discover", "verify"] },
+    "status": { "type": "string", "enum": ["ok", "partial", "blocked", "error"] },
+    "code": { "type": "string", "minLength": 1 },
+    "retryable": { "type": "boolean" },
+    "requires_user_action": { "type": "boolean" },
+    "next_action": { "type": "string", "minLength": 1 },
+    "data": { "type": "object" },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,27 @@
+[Unit]
+Description=Guangzhou Rishun (MintGW602M TCP 11315) <-> Home Assistant MQTT Bridge
+Wants=network-online.target
+After=network-online.target mosquitto.service docker.service
+
+[Service]
+Type=simple
+User=__SERVICE_USER__
+Group=__SERVICE_GROUP__
+WorkingDirectory=__TARGET_DIR__
+Environment="PYTHONUNBUFFERED=1"
+EnvironmentFile=-__TARGET_DIR__/.env
+ExecStart=__PYTHON_BIN__ -m rishun_bridge run
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# Lightweight systemd hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=__TARGET_DIR__
+
+[Install]
+WantedBy=multi-user.target
